@@ -88,8 +88,8 @@ function todayJalali(){let p=persianParts(new Date());return `${p.year}-${String
 function dateFa(v){if(!v)return '—';try{let a=String(v).split('-').map(Number);if(a[0]>1700){let p=persianParts(new Date(v+'T12:00:00'));return `${faDigits(p.day)} ${jalaliMonths[p.month-1]} ${faDigits(p.year)}`}return `${faDigits(a[2])} ${jalaliMonths[a[1]-1]} ${faDigits(a[0])}`}catch(e){return faDigits(v)}}
 document.getElementById('today').textContent=dateFa(todayJalali()); 
 function jalaliMonthStart(y,m){
-  let start=new Date(y+621,2,15,12);
-  for(let k=0;k<20;k++){let d=new Date(start);d.setDate(start.getDate()+k);let p=persianParts(d);if(p.year===y&&p.month===m&&p.day===1)return d}
+  let approx=new Date(y+621,2,20+(m-1)*30.4,12);
+  for(let k=-20;k<=20;k++){let d=new Date(approx);d.setDate(approx.getDate()+k);let p=persianParts(d);if(p.year===y&&p.month===m&&p.day===1)return d}
   return new Date(y+621,2,20,12);
 }
 function renderJalaliCalendar(){
