@@ -1,0 +1,15 @@
+{
+  "name": "MAFIA",
+  "short_name": "MAFIA",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#111014",
+  "theme_color": "#111014",
+  "icons": [
+    {
+      "src": "assets/icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
+}
